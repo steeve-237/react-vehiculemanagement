@@ -1,0 +1,126 @@
+ Explication détaillée des paramètres
+1. Identifiants et relations
+Paramètre	Valeur	Description
+id	50	Identifiant unique du véhicule dans la base de données
+model	3	ID du modèle de véhicule (référence vers VehicleModel)
+model_name	"Camry"	Nom du modèle (ex: Camry, Corolla, etc.)
+brand_name	"Toyota"	Nom de la marque (ex: Toyota, Honda, BMW)
+category_name	"Utilitaire"	Nom de la catégorie (ex: Berline, SUV, Utilitaire)
+2. Détails du modèle (model_details)
+Paramètre	Valeur	Description
+id	3	ID du modèle
+brand	1	ID de la marque associée
+brand_name	"Toyota"	Nom de la marque
+category	5	ID de la catégorie
+category_name	"Utilitaire"	Nom de la catégorie
+name	"Camry"	Nom du modèle
+year	2022	Année de fabrication du modèle
+engine_size	"2.5L"	Cylindrée du moteur
+horsepower	273	Puissance en chevaux-vapeur
+fuel_type	"electrique"	Type de carburant du modèle (électrique)
+vehicles_count	1	Nombre de véhicules de ce modèle dans la flotte
+created_at	"2026-06-21T19:15:40.612074Z"	Date de création du modèle
+updated_at	"2026-06-21T19:15:40.612074Z"	Date de dernière mise à jour
+3. Informations d'immatriculation
+Paramètre	Valeur	Description
+license_plate	"DP-6160-NW"	Plaque d'immatriculation du véhicule
+color	"Bleu"	Couleur du véhicule
+4. Caractéristiques techniques
+Paramètre	Valeur	Description
+mileage	73336	Kilométrage actuel du véhicule (en km)
+fuel_type	"essence"	Type de carburant réel du véhicule (⚠️ différent du modèle)
+transmission	"automatique"	Type de transmission (manuelle/automatique)
+seats	4	Nombre de places
+doors	3	Nombre de portes
+5. Prix et finances
+Paramètre	Valeur	Description
+rental_price_per_day	"717.50"	Prix de location par jour (décimal)
+rental_price_per_day_formatted	"718 FCFA"	Prix formaté pour affichage
+rental_price_per_week	"4520.25"	Prix de location par semaine
+rental_price_per_week_formatted	"4,520 FCFA"	Prix formaté pour affichage
+rental_price_per_month	"17220.00"	Prix de location par mois
+rental_price_per_month_formatted	"17,220 FCFA"	Prix formaté pour affichage
+sale_price	null	Prix de vente (null = non disponible à la vente)
+sale_price_formatted	null	Prix formaté
+deposit_amount	"1435.00"	Montant de la caution
+deposit_amount_formatted	"1,435 FCFA"	Caution formatée
+6. Localisation et description
+Paramètre	Valeur	Description
+location	"Limbe"	Lieu où se trouve le véhicule
+description	"Époque hésiter père..."	Description textuelle du véhicule (générée automatiquement)
+7. Équipements (features)
+json
+[
+    "Sièges chauffants",
+    "Régulateur de vitesse",
+    "Aide au freinage",
+    "Toit ouvrant",
+    "ABS",
+    "Caméra de recul",
+    "GPS"
+]
+Liste des équipements optionnels du véhicule.
+
+8. Statut et disponibilité
+Paramètre	Valeur	Description
+status	"reserved"	Statut actuel (available, rented, reserved, maintenance, sold, unavailable)
+is_available_for_rent	true	Disponible pour la location
+is_available_for_sale	false	Disponible à la vente
+is_available	false	Disponible immédiatement (calculé)
+is_active	true	Véhicule actif dans le système
+is_featured	false	Mis en avant sur le site
+9. Images et documents
+Paramètre	Valeur	Description
+main_image	null	Image principale (URL si disponible)
+images	[]	Galerie d'images (tableau d'URLs)
+registration_document	null	Document d'immatriculation (carte grise)
+insurance_document	null	Document d'assurance
+10. Maintenance
+Paramètre	Valeur	Description
+last_maintenance_date	"2025-08-08"	Date de la dernière maintenance
+next_maintenance_date	"2025-09-07"	Date de la prochaine maintenance prévue
+11. Statistiques et métriques
+Paramètre	Valeur	Description
+total_rentals	0	Nombre total de locations effectuées
+total_revenue	"0.00"	Revenus totaux générés
+rating	"3.20"	Note moyenne du véhicule (sur 5)
+average_rating	0	Note moyenne calculée
+total_reviews	0	Nombre total d'avis
+12. Dates système
+Paramètre	Valeur	Description
+created_at	"2026-06-21T19:15:41.647550Z"	Date de création dans le système
+updated_at	"2026-06-21T19:15:41.647550Z"	Date de dernière modification
+🔍 Différence importante à noter
+fuel_type dans le modèle vs le véhicule
+json
+"model_details": {
+    "fuel_type": "electrique"   // ← Type de carburant du MODÈLE
+},
+"fuel_type": "essence"          // ← Type de carburant du VÉHICULE (réel)
+Explication :
+
+Le modèle peut avoir un carburant théorique (ex: électrique)
+
+Le véhicule peut avoir un carburant réel différent (ex: essence)
+
+🎯 Utilisation dans le frontend
+typescript
+// Pour afficher le nom du véhicule
+const fullName = `${vehicle.brand_name} ${vehicle.model_name}`;
+// Résultat: "Toyota Camry"
+
+// Pour afficher le prix formaté
+const price = vehicle.rental_price_per_day_formatted;
+// Résultat: "718 FCFA"
+
+// Pour afficher le statut
+const statusLabel = statusConfig[vehicle.status].label;
+// Résultat: "Réservé"
+
+// Pour afficher le carburant
+const fuel = vehicle.fuel_type;
+// Résultat: "essence"
+
+// Vérifier si le véhicule est disponible
+const isAvailable = vehicle.is_available;
+// Résultat: false

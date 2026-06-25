@@ -1,0 +1,169 @@
+@import '../styles/tokens.module.css';
+
+/* ============================================
+   DASHBOARD PRINCIPAL
+   ============================================ */
+
+.dashboard {
+  animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   STAT CARD
+   ============================================ */
+
+.statCard {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.statCard:hover::before {
+  opacity: 1;
+}
+
+.statCard:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================
+   ACTIVITY ITEM
+   ============================================ */
+
+.activityItem {
+  animation: slideIn 0.4s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.activityItem:hover {
+  background: var(--color-gray-100);
+  transform: scale(1.01);
+}
+
+:global(.dark) .activityItem:hover {
+  background: var(--color-gray-800);
+}
+
+/* ============================================
+   WELCOME BANNER
+   ============================================ */
+
+.welcomeBanner {
+  animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   SCROLLBAR PERSONNALISÉE
+   ============================================ */
+
+:global(.custom-scrollbar)::-webkit-scrollbar {
+  width: 4px;
+}
+
+:global(.custom-scrollbar)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:global(.custom-scrollbar)::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: var(--radius-full);
+}
+
+:global(.dark) :global(.custom-scrollbar)::-webkit-scrollbar-thumb {
+  background: var(--color-gray-700);
+}
+
+/* ============================================
+   ANIMATION SHINE
+   ============================================ */
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+:global(.animate-shine) {
+  animation: shine 3s ease-in-out infinite;
+}
+
+/* ============================================
+   BADGES DE PERFORMANCE
+   ============================================ */
+
+:global(.performance-badge) {
+  transition: all 0.3s ease;
+}
+
+:global(.performance-badge:hover) {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .dashboard {
+    padding: 0;
+  }
+
+  .welcomeBanner {
+    padding: 16px !important;
+  }
+
+  .welcomeBanner h2 {
+    font-size: 18px !important;
+  }
+}

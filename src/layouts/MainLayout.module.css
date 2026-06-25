@@ -1,0 +1,328 @@
+@import '../styles/tokens.module.css';
+
+/* ============================================
+   MAIN LAYOUT
+   ============================================ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-gray-100);
+  transition: background var(--transition-base);
+}
+
+/* ✅ Thème sombre */
+:global(.dark) .layout {
+  background: var(--color-gray-900);
+}
+
+/* ============================================
+   OVERLAY - Pour fermer la sidebar sur mobile
+   ============================================ */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.35);
+  animation: fadeInOverlay var(--transition-base) ease;
+  cursor: pointer;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .overlay {
+    display: none;
+  }
+}
+
+/* ============================================
+   CONTENU PRINCIPAL
+   ============================================ */
+
+.content {
+  flex: 1;
+  margin-left: var(--sidebar-width, 280px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin var(--transition-slow);
+}
+
+.contentCollapsed {
+  margin-left: var(--sidebar-collapsed, 72px);
+}
+
+/* ============================================
+   PAGE CONTENT
+   ============================================ */
+
+.pageContent {
+  flex: 1;
+  padding: var(--space-6);
+  max-width: var(--max-width, 1440px);
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn var(--transition-base) ease;
+  background: var(--color-gray-50);
+  transition: background var(--transition-base);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-4);
+}
+
+/* ✅ Thème sombre */
+:global(.dark) .pageContent {
+  background: var(--color-gray-900);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-gray-50);
+  border-top: 1px solid var(--color-gray-200);
+  transition: all var(--transition-base);
+}
+
+/* ✅ Thème sombre */
+:global(.dark) .footer {
+  background: var(--color-gray-900);
+  border-top-color: var(--color-gray-800);
+}
+
+.footerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width, 1440px);
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.footerCopyright {
+  font-size: 13px;
+  color: var(--color-gray-500);
+  transition: color var(--transition-base);
+}
+
+/* ✅ Thème sombre */
+:global(.dark) .footerCopyright {
+  color: var(--color-gray-400);
+}
+
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.footerLink {
+  font-size: 13px;
+  color: var(--color-gray-500);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.footerLink:hover {
+  color: var(--color-primary-500);
+}
+
+/* ✅ Thème sombre */
+:global(.dark) .footerLink {
+  color: var(--color-gray-400);
+}
+
+:global(.dark) .footerLink:hover {
+  color: var(--color-primary-400);
+}
+
+.footerSeparator {
+  font-size: 13px;
+  color: var(--color-gray-300);
+}
+
+/* ✅ Thème sombre */
+:global(.dark) .footerSeparator {
+  color: var(--color-gray-700);
+}
+
+.footerVersion {
+  font-size: 12px;
+  color: var(--color-gray-400);
+  opacity: 0.7;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .content {
+    margin-left: 0 !important;
+  }
+  
+  .pageContent {
+    padding: var(--space-4);
+    margin-top: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .footer {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .footerInner {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-2);
+  }
+
+  .footerRight {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageContent {
+    padding: var(--space-3);
+    margin-top: var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+
+  .footer {
+    padding: var(--space-3);
+  }
+
+  .footerRight {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .footerSeparator {
+    display: none;
+  }
+
+  .footerLink {
+    font-size: 12px;
+  }
+
+  .footerCopyright {
+    font-size: 12px;
+  }
+}
+
+/* ✅ Toolbar pour les sélecteurs */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin: 0.25rem 0;
+  background: var(--bg-secondary);
+  position: relative;
+  z-index: 10;
+}
+
+.sidebarCollapsed .toolbar {
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.toolbarItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ✅ Les dropdowns doivent dépasser de la sidebar */
+.toolbarItem > div {
+  position: static !important;
+}
+
+.toolbarItem [class*="absolute"] {
+  position: absolute !important;
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-color);
+  flex-shrink: 0;
+}
+
+.sidebarCollapsed .toolbarDivider {
+  width: 24px;
+  height: 1px;
+}
+
+/* ✅ Responsive */
+@media (max-width: 1023px) {
+  .toolbar {
+    padding: 0.5rem 1rem;
+  }
+  
+  .sidebarCollapsed .toolbar {
+    flex-direction: row;
+    padding: 0.5rem 1rem;
+  }
+  
+  .sidebarCollapsed .toolbarDivider {
+    width: 1px;
+    height: 24px;
+  }
+}
+
+/* ✅ Empêcher les dropdowns de déborder de la sidebar */
+.sidebar {
+  overflow: visible !important;
+}
+
+.inner {
+  overflow: visible !important;
+  position: relative;
+}
+
+/* ✅ Les dropdowns doivent être au-dessus de tout */
+.toolbar [class*="z-\\[9999\\]"] {
+  z-index: 10000 !important;
+}

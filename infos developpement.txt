@@ -1,0 +1,13 @@
+✅ Résumé des permissions intégrées
+Composant	Action	Permission requise
+VehiclesList	Ajouter un véhicule	manage_vehicles
+VehiclesList	Supprimer un véhicule	manage_vehicles
+VehicleDetails	Modifier un véhicule	manage_vehicles
+VehicleDetails	Supprimer un véhicule	manage_vehicles
+VehicleDetails	Voir les documents	manage_vehicles
+VehicleDetails	Voir la maintenance	manage_vehicles
+VehicleDetails	Voir les statistiques	view_analytics
+VehicleTable	Modifier	manage_vehicles
+VehicleTable	Supprimer	manage_vehicles
+VehicleCard	Modifier	manage_vehicles
+VehicleCard	Supprimer	manage_vehicles
