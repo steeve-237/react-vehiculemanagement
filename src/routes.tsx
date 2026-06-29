@@ -14,7 +14,9 @@ import { CategoriesList, CategoryForm } from '@/pages/categories';
 import { NotificationsPage } from '@/pages/Notifications';
 import { ProfilePage } from '@/pages/Profile';
 import { SettingsPage } from '@/pages/Settings';
+import { ClientRequests, AgentRequests, RequestDetails, RequestForm } from '@/pages/requests';
 import { PermissionGuard } from '@/components/auth/PermissionGuard';
+import { RealtimeProvider } from '@/providers/RealtimeProvider'; // ✅ IMPORT
 
 // Composant 404
 const NotFoundPage = () => (
@@ -39,7 +41,6 @@ const NotFoundPage = () => (
 
 export const router = createBrowserRouter([
   // Routes publiques
-
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
   
@@ -155,6 +156,59 @@ export const router = createBrowserRouter([
                 <ServiceForm />
               </PermissionGuard>
             )
+          },
+        ],
+      },
+      
+      // ============================================
+      // DEMANDES CLIENTS - NOUVEAU
+      // ============================================
+      {
+        path: 'requests',
+        children: [
+          // ✅ Client - Mes demandes
+          { 
+            index: true, 
+            element: (
+              <PermissionGuard permission="view_requests" fallback={<Navigate to="/dashboard" replace />}>
+                <ClientRequests />
+              </PermissionGuard>
+            )
+          },
+          // ✅ Client - Nouvelle demande
+          { 
+            path: 'new', 
+            element: (
+              <PermissionGuard permission="create_requests" fallback={<Navigate to="/dashboard" replace />}>
+                <RequestForm />
+              </PermissionGuard>
+            )
+          },
+          // ✅ Détails d'une demande
+          { 
+            path: ':id', 
+            element: (
+              <PermissionGuard permission="view_requests" fallback={<Navigate to="/dashboard" replace />}>
+                <RequestDetails />
+              </PermissionGuard>
+            )
+          },
+        ],
+      },
+      
+      // ============================================
+      // AGENT - Gestion des demandes
+      // ============================================
+      {
+        path: 'agent',
+        children: [
+          {
+            path: 'requests',
+            element: (
+              <PermissionGuard permission="manage_requests" fallback={<Navigate to="/dashboard" replace />}>
+                <AgentRequests />
+              </PermissionGuard>
+            ),
           },
         ],
       },

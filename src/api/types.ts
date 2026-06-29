@@ -1,7 +1,7 @@
 // src/api/types.ts
-// ============================================
+// ============================================================
 // TYPES DE BASE
-// ============================================
+// ============================================================
 
 export interface ApiResponse<T> {
   count?: number;
@@ -19,9 +19,9 @@ export interface PaginatedResponse<T> {
   results: T[];
 }
 
-// ============================================
+// ============================================================
 // TYPES UTILISATEUR
-// ============================================
+// ============================================================
 
 export type UserType = 'admin' | 'agent' | 'client' | 'mechanic';
 
@@ -49,7 +49,6 @@ export interface User {
   last_login: string | null;
 }
 
-// ✅ Interfaces pour la gestion des utilisateurs (API)
 export interface AdminCreateUserData {
   username: string;
   email: string;
@@ -86,9 +85,9 @@ export interface UserFilters {
   ordering?: string;
 }
 
-// ============================================
+// ============================================================
 // TYPES VÉHICULE
-// ============================================
+// ============================================================
 
 export type FuelType = 'essence' | 'diesel' | 'electrique' | 'hybride';
 export type TransmissionType = 'manuelle' | 'automatique';
@@ -137,86 +136,53 @@ export interface VehicleModel {
   updated_at: string;
 }
 
-// ✅ INTERFACE VÉHICULE COMPLÈTE
 export interface Vehicle {
   id: number;
-  
-  // Relations
   model: number;
   model_name: string;
   brand_name: string;
   category_name: string;
   model_details?: VehicleModel;
-  
-  // Identification
   license_plate: string;
   color: string;
-  
-  // Caractéristiques
   mileage: number;
   fuel_type: FuelType;
   transmission: TransmissionType;
   seats: number;
   doors: number;
-  
-  // Prix
   rental_price_per_day: number;
   rental_price_per_week: number | null;
   rental_price_per_month: number | null;
   sale_price: number | null;
   deposit_amount: number;
-  
-  // Prix formatés (retournés par l'API)
   rental_price_per_day_formatted?: string;
   rental_price_per_week_formatted?: string | null;
   rental_price_per_month_formatted?: string | null;
   sale_price_formatted?: string | null;
   deposit_amount_formatted?: string;
-  
-  // Localisation
   location: string;
-  
-  // Description
   description: string;
   features: string[];
-  
-  // Statut
   status: VehicleStatus;
   is_available_for_rent: boolean;
   is_available_for_sale: boolean;
   is_available: boolean;
-  
-  // Visibilité
   is_active: boolean;
   is_featured: boolean;
-  
-  // Images
   main_image: string | null;
   images: string[];
-  
-  // Documents
   registration_document: string | null;
   insurance_document: string | null;
-  
-  // Maintenance
   last_maintenance_date: string | null;
   next_maintenance_date: string | null;
-  
-  // Statistiques
   rating: number | string;
   average_rating?: number;
   total_reviews?: number;
   total_rentals: number;
   total_revenue: number;
-  
-  // Nom complet (propriété calculée)
   full_name?: string;
   year?: number;
-  
-  // Reviews (optionnel, chargé séparément)
   reviews?: Review[];
-  
-  // Dates
   created_at: string;
   updated_at: string;
 }
@@ -279,11 +245,6 @@ export interface VehicleDetailResponse extends Vehicle {
   model_details?: VehicleModel;
   average_rating?: number;
   total_reviews?: number;
-  rental_price_per_day_formatted?: string;
-  rental_price_per_week_formatted?: string | null;
-  rental_price_per_month_formatted?: string | null;
-  sale_price_formatted?: string | null;
-  deposit_amount_formatted?: string;
 }
 
 export interface VehicleListResponse extends PaginatedResponse<Vehicle> {
@@ -291,9 +252,9 @@ export interface VehicleListResponse extends PaginatedResponse<Vehicle> {
   offset?: number;
 }
 
-// ============================================
+// ============================================================
 // TYPES LOCATION
-// ============================================
+// ============================================================
 
 export type RentalStatus = 'pending' | 'confirmed' | 'ongoing' | 'completed' | 'cancelled' | 'overdue';
 
@@ -339,9 +300,9 @@ export interface Rental {
   updated_at: string;
 }
 
-// ============================================
+// ============================================================
 // TYPES VENTE
-// ============================================
+// ============================================================
 
 export type SaleStatus = 'pending' | 'negotiation' | 'confirmed' | 'completed' | 'cancelled';
 
@@ -375,9 +336,9 @@ export interface Sale {
   updated_at: string;
 }
 
-// ============================================
+// ============================================================
 // TYPES SERVICE
-// ============================================
+// ============================================================
 
 export type ServiceType = 'maintenance' | 'repair' | 'inspection' | 'diagnostic' | 'oil_change' | 'tire_change' | 'brake_service' | 'cleaning' | 'other';
 export type ServiceStatus = 'pending' | 'scheduled' | 'in_progress' | 'completed' | 'cancelled';
@@ -410,9 +371,9 @@ export interface ServiceRequest {
   updated_at: string;
 }
 
-// ============================================
+// ============================================================
 // TYPES AVIS
-// ============================================
+// ============================================================
 
 export interface Review {
   id: number;
@@ -432,9 +393,9 @@ export interface Review {
   updated_at: string;
 }
 
-// ============================================
+// ============================================================
 // TYPES NOTIFICATION
-// ============================================
+// ============================================================
 
 export type NotificationType = 'account' | 'rental' | 'sale' | 'service' | 'payment' | 'promotion' | 'system' | 'reminder';
 
@@ -457,11 +418,21 @@ export interface Notification {
   created_at: string;
 }
 
-// ============================================
+// ============================================================
 // TYPES ACTIVITÉ
-// ============================================
+// ============================================================
 
-export type ActionType = 'login' | 'logout' | 'view' | 'create' | 'update' | 'delete' | 'rental' | 'sale' | 'payment';
+export type ActionType = 
+  | 'login' | 'logout' | 'view'
+  | 'create' | 'update' | 'delete'
+  | 'rental' | 'sale' | 'payment'
+  | 'request' | 'approve' | 'reject'
+  | 'create_user' | 'update_user' | 'delete_user'
+  | 'create_vehicle' | 'update_vehicle' | 'delete_vehicle'
+  | 'create_rental' | 'update_rental' | 'confirm_rental' | 'cancel_rental'
+  | 'create_sale' | 'confirm_sale'
+  | 'create_request' | 'update_request' | 'approve_request' | 'reject_request'
+  | 'create_service' | 'complete_service';
 
 export interface ActivityLog {
   id: number;
@@ -477,11 +448,129 @@ export interface ActivityLog {
   user_agent: string;
   created_at: string;
   created_at_formatted: string;
+  updated_at?: string;
 }
 
-// ============================================
-// TYPES STATISTIQUES
-// ============================================
+export interface ActivityLogFilters {
+  user?: number;
+  action?: ActionType;
+  model_name?: string;
+  limit?: number;
+  offset?: number;
+  ordering?: string;
+  search?: string;
+}
+
+// ============================================================
+// TYPES DEMANDES CLIENTS
+// ============================================================
+
+export type RequestType = 'rental' | 'purchase' | 'sell';
+export type RequestStatus = 'pending' | 'in_review' | 'meeting_required' | 'approved' | 'rejected' | 'completed';
+
+export interface ClientRequest {
+  id: number;
+  user: number;
+  user_details: User;
+  vehicle: number;
+  vehicle_details: Vehicle;
+  agent: number | null;
+  agent_details: User | null;
+  request_type: RequestType;
+  request_type_display: string;
+  status: RequestStatus;
+  status_display: string;
+  status_color: string;
+  full_name: string;
+  phone: string;
+  email: string;
+  identity_number: string;
+  address: string;
+  additional_info: Record<string, any>;
+  documents: string[];
+  rejection_reason: string;
+  meeting_scheduled_at: string | null;
+  meeting_notes: string;
+  comments: RequestComment[];
+  history: RequestHistory[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RequestComment {
+  id: number;
+  request: number;
+  user: number;
+  user_name: string;
+  user_avatar: string | null;
+  content: string;
+  is_internal: boolean;
+  created_at: string;
+}
+
+export interface RequestHistory {
+  id: number;
+  request: number;
+  user: number;
+  user_name: string;
+  status_from: RequestStatus;
+  status_from_display: string;
+  status_to: RequestStatus;
+  status_to_display: string;
+  comment: string;
+  created_at: string;
+}
+
+export interface RequestFilters {
+  request_type?: RequestType | 'all';
+  status?: RequestStatus | 'all';
+  user?: number;
+  vehicle?: number;
+  agent?: number;
+  search?: string;
+  created_after?: string;
+  created_before?: string;
+  limit?: number;
+  offset?: number;
+  ordering?: string;
+}
+
+export interface CreateRequestData {
+  vehicle: number;
+  request_type: RequestType;
+  full_name: string;
+  phone: string;
+  email: string;
+  identity_number: string;
+  address: string;
+  additional_info?: Record<string, any>;
+  documents?: string[];
+}
+
+export interface UpdateRequestData {
+  status?: RequestStatus;
+  agent?: number;
+  rejection_reason?: string;
+  meeting_scheduled_at?: string;
+  meeting_notes?: string;
+  additional_info?: Record<string, any>;
+  documents?: string[];
+}
+
+export interface RequestStats {
+  total: number;
+  pending: number;
+  in_review: number;
+  meeting_required: number;
+  approved: number;
+  rejected: number;
+  completed: number;
+  by_type: Record<RequestType, number>;
+}
+
+// ============================================================
+// TYPES STATISTIQUES DASHBOARD
+// ============================================================
 
 export interface RevenueStats {
   period: string;
@@ -518,18 +607,236 @@ export interface DashboardStats {
   popular_vehicles: Vehicle[];
 }
 
-// ============================================
-// CONSTANTES ET UTILITAIRES
-// ============================================
+// ============================================================
+// CONFIGURATION DES ACTIVITÉS
+// ============================================================
 
-// ✅ Constantes pour les statuts de véhicules
+export const ACTIVITY_CONFIG: Record<ActionType, {
+  icon: string;
+  color: string;
+  bgColor: string;
+  label: string;
+  route: (id: number) => string;
+}> = {
+  login: {
+    icon: 'LogIn',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Connexion',
+    route: (id) => `/users/${id}`,
+  },
+  logout: {
+    icon: 'LogOut',
+    color: 'text-gray-500',
+    bgColor: 'bg-gray-50 dark:bg-gray-800/30',
+    label: 'Déconnexion',
+    route: (id) => `/users/${id}`,
+  },
+  view: {
+    icon: 'Eye',
+    color: 'text-blue-500',
+    bgColor: 'bg-blue-50 dark:bg-blue-950/30',
+    label: 'Visualisation',
+    route: () => '#',
+  },
+  create: {
+    icon: 'Plus',
+    color: 'text-green-500',
+    bgColor: 'bg-green-50 dark:bg-green-950/30',
+    label: 'Création',
+    route: () => '#',
+  },
+  update: {
+    icon: 'Edit',
+    color: 'text-indigo-500',
+    bgColor: 'bg-indigo-50 dark:bg-indigo-950/30',
+    label: 'Modification',
+    route: () => '#',
+  },
+  delete: {
+    icon: 'Trash2',
+    color: 'text-red-500',
+    bgColor: 'bg-red-50 dark:bg-red-950/30',
+    label: 'Suppression',
+    route: () => '#',
+  },
+  rental: {
+    icon: 'Calendar',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-50 dark:bg-amber-950/30',
+    label: 'Location',
+    route: (id) => `/rentals/${id}`,
+  },
+  sale: {
+    icon: 'ShoppingCart',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Vente',
+    route: (id) => `/sales/${id}`,
+  },
+  payment: {
+    icon: 'CreditCard',
+    color: 'text-blue-500',
+    bgColor: 'bg-blue-50 dark:bg-blue-950/30',
+    label: 'Paiement',
+    route: () => '#',
+  },
+  request: {
+    icon: 'FileText',
+    color: 'text-purple-500',
+    bgColor: 'bg-purple-50 dark:bg-purple-950/30',
+    label: 'Demande',
+    route: (id) => `/requests/${id}`,
+  },
+  approve: {
+    icon: 'CheckCircle',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Approbation',
+    route: (id) => `/requests/${id}`,
+  },
+  reject: {
+    icon: 'XCircle',
+    color: 'text-red-500',
+    bgColor: 'bg-red-50 dark:bg-red-950/30',
+    label: 'Rejet',
+    route: (id) => `/requests/${id}`,
+  },
+  create_user: {
+    icon: 'UserPlus',
+    color: 'text-blue-500',
+    bgColor: 'bg-blue-50 dark:bg-blue-950/30',
+    label: 'Création utilisateur',
+    route: (id) => `/users/${id}`,
+  },
+  update_user: {
+    icon: 'UserCog',
+    color: 'text-indigo-500',
+    bgColor: 'bg-indigo-50 dark:bg-indigo-950/30',
+    label: 'Modification utilisateur',
+    route: (id) => `/users/${id}`,
+  },
+  delete_user: {
+    icon: 'UserX',
+    color: 'text-red-500',
+    bgColor: 'bg-red-50 dark:bg-red-950/30',
+    label: 'Suppression utilisateur',
+    route: (id) => `/users/${id}`,
+  },
+  create_vehicle: {
+    icon: 'Car',
+    color: 'text-blue-500',
+    bgColor: 'bg-blue-50 dark:bg-blue-950/30',
+    label: 'Création véhicule',
+    route: (id) => `/vehicles/${id}`,
+  },
+  update_vehicle: {
+    icon: 'Car',
+    color: 'text-indigo-500',
+    bgColor: 'bg-indigo-50 dark:bg-indigo-950/30',
+    label: 'Modification véhicule',
+    route: (id) => `/vehicles/${id}`,
+  },
+  delete_vehicle: {
+    icon: 'Car',
+    color: 'text-red-500',
+    bgColor: 'bg-red-50 dark:bg-red-950/30',
+    label: 'Suppression véhicule',
+    route: (id) => `/vehicles/${id}`,
+  },
+  create_rental: {
+    icon: 'CalendarPlus',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-50 dark:bg-amber-950/30',
+    label: 'Nouvelle location',
+    route: (id) => `/rentals/${id}`,
+  },
+  update_rental: {
+    icon: 'Calendar',
+    color: 'text-orange-500',
+    bgColor: 'bg-orange-50 dark:bg-orange-950/30',
+    label: 'Modification location',
+    route: (id) => `/rentals/${id}`,
+  },
+  confirm_rental: {
+    icon: 'CalendarCheck',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Location confirmée',
+    route: (id) => `/rentals/${id}`,
+  },
+  cancel_rental: {
+    icon: 'CalendarX',
+    color: 'text-red-500',
+    bgColor: 'bg-red-50 dark:bg-red-950/30',
+    label: 'Location annulée',
+    route: (id) => `/rentals/${id}`,
+  },
+  create_sale: {
+    icon: 'ShoppingCart',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Nouvelle vente',
+    route: (id) => `/sales/${id}`,
+  },
+  confirm_sale: {
+    icon: 'ShoppingBag',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Vente confirmée',
+    route: (id) => `/sales/${id}`,
+  },
+  create_request: {
+    icon: 'FilePlus',
+    color: 'text-purple-500',
+    bgColor: 'bg-purple-50 dark:bg-purple-950/30',
+    label: 'Nouvelle demande',
+    route: (id) => `/requests/${id}`,
+  },
+  update_request: {
+    icon: 'FileEdit',
+    color: 'text-indigo-500',
+    bgColor: 'bg-indigo-50 dark:bg-indigo-950/30',
+    label: 'Modification demande',
+    route: (id) => `/requests/${id}`,
+  },
+  approve_request: {
+    icon: 'FileCheck',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Demande approuvée',
+    route: (id) => `/requests/${id}`,
+  },
+  reject_request: {
+    icon: 'FileX',
+    color: 'text-red-500',
+    bgColor: 'bg-red-50 dark:bg-red-950/30',
+    label: 'Demande rejetée',
+    route: (id) => `/requests/${id}`,
+  },
+  create_service: {
+    icon: 'Wrench',
+    color: 'text-orange-500',
+    bgColor: 'bg-orange-50 dark:bg-orange-950/30',
+    label: 'Nouveau service',
+    route: (id) => `/services/${id}`,
+  },
+  complete_service: {
+    icon: 'CheckCircle',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+    label: 'Service terminé',
+    route: (id) => `/services/${id}`,
+  },
+};
+
+// ============================================================
+// CONSTANTES MÉTIER
+// ============================================================
+
+// ✅ Statuts véhicules
 export const VEHICLE_STATUSES: VehicleStatus[] = [
-  'available',
-  'rented',
-  'reserved',
-  'maintenance',
-  'sold',
-  'unavailable'
+  'available', 'rented', 'reserved', 'maintenance', 'sold', 'unavailable'
 ];
 
 export const VEHICLE_STATUS_LABELS: Record<VehicleStatus, string> = {
@@ -542,39 +849,15 @@ export const VEHICLE_STATUS_LABELS: Record<VehicleStatus, string> = {
 };
 
 export const VEHICLE_STATUS_COLORS: Record<VehicleStatus, { bg: string; text: string; border: string }> = {
-  available: { 
-    bg: 'bg-emerald-50 dark:bg-emerald-950/30', 
-    text: 'text-emerald-600 dark:text-emerald-400', 
-    border: 'border-emerald-200 dark:border-emerald-800' 
-  },
-  rented: { 
-    bg: 'bg-blue-50 dark:bg-blue-950/30', 
-    text: 'text-blue-600 dark:text-blue-400', 
-    border: 'border-blue-200 dark:border-blue-800' 
-  },
-  reserved: { 
-    bg: 'bg-amber-50 dark:bg-amber-950/30', 
-    text: 'text-amber-600 dark:text-amber-400', 
-    border: 'border-amber-200 dark:border-amber-800' 
-  },
-  maintenance: { 
-    bg: 'bg-orange-50 dark:bg-orange-950/30', 
-    text: 'text-orange-600 dark:text-orange-400', 
-    border: 'border-orange-200 dark:border-orange-800' 
-  },
-  sold: { 
-    bg: 'bg-gray-50 dark:bg-gray-800/50', 
-    text: 'text-gray-600 dark:text-gray-400', 
-    border: 'border-gray-200 dark:border-gray-700' 
-  },
-  unavailable: { 
-    bg: 'bg-red-50 dark:bg-red-950/30', 
-    text: 'text-red-600 dark:text-red-400', 
-    border: 'border-red-200 dark:border-red-800' 
-  }
+  available: { bg: 'bg-emerald-50 dark:bg-emerald-950/30', text: 'text-emerald-600 dark:text-emerald-400', border: 'border-emerald-200 dark:border-emerald-800' },
+  rented: { bg: 'bg-blue-50 dark:bg-blue-950/30', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-200 dark:border-blue-800' },
+  reserved: { bg: 'bg-amber-50 dark:bg-amber-950/30', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-200 dark:border-amber-800' },
+  maintenance: { bg: 'bg-orange-50 dark:bg-orange-950/30', text: 'text-orange-600 dark:text-orange-400', border: 'border-orange-200 dark:border-orange-800' },
+  sold: { bg: 'bg-gray-50 dark:bg-gray-800/50', text: 'text-gray-600 dark:text-gray-400', border: 'border-gray-200 dark:border-gray-700' },
+  unavailable: { bg: 'bg-red-50 dark:bg-red-950/30', text: 'text-red-600 dark:text-red-400', border: 'border-red-200 dark:border-red-800' }
 };
 
-// ✅ Constantes pour les types de carburant
+// ✅ Carburants
 export const FUEL_TYPES: FuelType[] = ['essence', 'diesel', 'electrique', 'hybride'];
 export const FUEL_LABELS: Record<FuelType, string> = {
   essence: 'Essence',
@@ -583,28 +866,16 @@ export const FUEL_LABELS: Record<FuelType, string> = {
   hybride: 'Hybride'
 };
 
-export const FUEL_ICONS: Record<FuelType, string> = {
-  essence: '⛽',
-  diesel: '⛽',
-  electrique: '🔌',
-  hybride: '⚡'
-};
-
-// ✅ Constantes pour les transmissions
+// ✅ Transmissions
 export const TRANSMISSION_TYPES: TransmissionType[] = ['manuelle', 'automatique'];
 export const TRANSMISSION_LABELS: Record<TransmissionType, string> = {
   manuelle: 'Manuelle',
   automatique: 'Automatique'
 };
 
-// ✅ Constantes pour les statuts de location
+// ✅ Statuts location
 export const RENTAL_STATUSES: RentalStatus[] = [
-  'pending',
-  'confirmed',
-  'ongoing',
-  'completed',
-  'cancelled',
-  'overdue'
+  'pending', 'confirmed', 'ongoing', 'completed', 'cancelled', 'overdue'
 ];
 
 export const RENTAL_STATUS_LABELS: Record<RentalStatus, string> = {
@@ -616,13 +887,9 @@ export const RENTAL_STATUS_LABELS: Record<RentalStatus, string> = {
   overdue: '⚠️ En retard'
 };
 
-// ✅ Constantes pour les statuts de vente
+// ✅ Statuts vente
 export const SALE_STATUSES: SaleStatus[] = [
-  'pending',
-  'negotiation',
-  'confirmed',
-  'completed',
-  'cancelled'
+  'pending', 'negotiation', 'confirmed', 'completed', 'cancelled'
 ];
 
 export const SALE_STATUS_LABELS: Record<SaleStatus, string> = {
@@ -633,17 +900,10 @@ export const SALE_STATUS_LABELS: Record<SaleStatus, string> = {
   cancelled: '❌ Annulée'
 };
 
-// ✅ Constantes pour les types de service
+// ✅ Types de service
 export const SERVICE_TYPES: ServiceType[] = [
-  'maintenance',
-  'repair',
-  'inspection',
-  'diagnostic',
-  'oil_change',
-  'tire_change',
-  'brake_service',
-  'cleaning',
-  'other'
+  'maintenance', 'repair', 'inspection', 'diagnostic',
+  'oil_change', 'tire_change', 'brake_service', 'cleaning', 'other'
 ];
 
 export const SERVICE_LABELS: Record<ServiceType, string> = {
@@ -658,16 +918,9 @@ export const SERVICE_LABELS: Record<ServiceType, string> = {
   other: '📌 Autre'
 };
 
-// ✅ Constantes pour les types de notification
+// ✅ Types de notification
 export const NOTIFICATION_TYPES: NotificationType[] = [
-  'account',
-  'rental',
-  'sale',
-  'service',
-  'payment',
-  'promotion',
-  'system',
-  'reminder'
+  'account', 'rental', 'sale', 'service', 'payment', 'promotion', 'system', 'reminder'
 ];
 
 export const NOTIFICATION_LABELS: Record<NotificationType, string> = {
@@ -681,36 +934,10 @@ export const NOTIFICATION_LABELS: Record<NotificationType, string> = {
   reminder: '⏰ Rappel'
 };
 
-// ✅ Constantes pour les types d'action
-export const ACTION_TYPES: ActionType[] = [
-  'login',
-  'logout',
-  'view',
-  'create',
-  'update',
-  'delete',
-  'rental',
-  'sale',
-  'payment'
-];
-
-export const ACTION_LABELS: Record<ActionType, string> = {
-  login: '🔐 Connexion',
-  logout: '🚪 Déconnexion',
-  view: '👁️ Visualisation',
-  create: '➕ Création',
-  update: '✏️ Mise à jour',
-  delete: '🗑️ Suppression',
-  rental: '🚗 Location',
-  sale: '💰 Vente',
-  payment: '💳 Paiement'
-};
-
-// ============================================
+// ============================================================
 // FONCTIONS UTILITAIRES
-// ============================================
+// ============================================================
 
-// ✅ Formatage des prix (gère null, undefined, string, number)
 export const formatPrice = (price: number | string | null | undefined): string => {
   if (price === null || price === undefined) return '0';
   const num = typeof price === 'string' ? parseFloat(price) : price;
@@ -718,7 +945,6 @@ export const formatPrice = (price: number | string | null | undefined): string =
   return num.toLocaleString('fr-FR');
 };
 
-// ✅ Formatage des notes (gère null, undefined, string, number)
 export const formatRating = (rating: number | string | null | undefined): string => {
   if (rating === null || rating === undefined) return '0.0';
   const num = typeof rating === 'string' ? parseFloat(rating) : rating;
@@ -726,7 +952,6 @@ export const formatRating = (rating: number | string | null | undefined): string
   return num.toFixed(1);
 };
 
-// ✅ Vérifier si un véhicule est bien noté (gère null)
 export const isHighRated = (rating: number | string | null | undefined): boolean => {
   if (rating === null || rating === undefined) return false;
   const num = typeof rating === 'string' ? parseFloat(rating) : rating;
@@ -734,21 +959,18 @@ export const isHighRated = (rating: number | string | null | undefined): boolean
   return num >= 4.5;
 };
 
-// ✅ Obtenir la note en nombre (gère null)
 export const getRatingValue = (rating: number | string | null | undefined): number => {
   if (rating === null || rating === undefined) return 0;
   const num = typeof rating === 'string' ? parseFloat(rating) : rating;
   return isNaN(num) ? 0 : num;
 };
 
-// ✅ Vérifier si un prix est valide
 export const isValidPrice = (price: number | string | null | undefined): boolean => {
   if (price === null || price === undefined) return false;
   const num = typeof price === 'string' ? parseFloat(price) : price;
   return !isNaN(num) && num > 0;
 };
 
-// ✅ Obtenir un prix sécurisé
 export const getSafePrice = (price: number | string | null | undefined): number => {
   if (price === null || price === undefined) return 0;
   const num = typeof price === 'string' ? parseFloat(price) : price;

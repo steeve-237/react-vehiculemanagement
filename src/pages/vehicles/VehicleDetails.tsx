@@ -1004,6 +1004,16 @@ export const VehicleDetails: React.FC = () => {
 
         <div className="flex items-center gap-2 flex-wrap">
           <Button
+            variant="secondary"
+            size="sm"
+            onClick={()=>{navigate(`/requests/new/?vehicleId=${vehicleId}`)}}
+            className="gap-1.5 hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-950/30 transition-all duration-300"
+          >
+            <Share2 className="h-4 w-4" />
+            <span className="hidden sm:inline">{!t('commonfask_for') || 'faire une demande'}</span>
+          </Button>
+
+          <Button
             variant="ghost"
             size="sm"
             onClick={handleShare}

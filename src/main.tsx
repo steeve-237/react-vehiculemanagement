@@ -8,11 +8,12 @@ import App from './App';
 import './index.css';
 import './i18n';
 
+// ✅ Configuration de React Query
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: false,
-      refetchOnReconnect: false,
+      refetchOnWindowFocus: true,      // ✅ Activé pour le temps réel
+      refetchOnReconnect: true,        // ✅ Activé pour le temps réel
       refetchOnMount: true,
       staleTime: 5 * 60 * 1000,
       gcTime: 10 * 60 * 1000,

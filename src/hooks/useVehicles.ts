@@ -12,6 +12,7 @@ import type {
   Review,
   Rental,
 } from '@/api/types';
+import { useInvalidateActivities } from './useActivities';
 
 // ============================================
 // GESTION DES ERREURS
@@ -323,17 +324,39 @@ export const useUpdateVehicle = (id: number) => {
  */
 export const useDeleteVehicle = () => {
   const queryClient = useQueryClient();
+  const invalidateActivities = useInvalidateActivities();
 
   return useMutation<void, Error, number>({
-    mutationFn: (id: number) => api.delete(`/vehicles/${id}/`),
-    onSuccess: () => {
+    mutationFn: async (id: number) => {
+      try {
+        await api.delete(`/vehicles/${id}/`);
+        return;
+      } catch (error: any) {
+        const message = error.response?.data?.detail 
+          || error.response?.data?.error
+          || error.message 
+          || 'Erreur lors de la suppression';
+        throw new Error(message);
+      }
+    },
+    onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
       queryClient.invalidateQueries({ queryKey: ['vehicles', 'stats'] });
+      queryClient.invalidateQueries({ queryKey: ['vehicles', 'popular'] });
+      queryClient.invalidateQueries({ queryKey: ['vehicle', id] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      
+      invalidateActivities();
+      
       toast.success('Véhicule supprimé avec succès');
     },
-    onError: (error: any) => handleMutationError(error, 'Échec de la suppression du véhicule'),
+    onError: (error: Error) => {
+      toast.error(error.message || 'Échec de la suppression du véhicule');
+      console.error('❌ Delete vehicle error:', error);
+    },
   });
 };
+
 
 /**
  * Changer le statut d'un véhicule

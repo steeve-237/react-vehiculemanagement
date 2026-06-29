@@ -28,7 +28,7 @@ export interface SelectOption {
 // TYPES UTILISATEUR
 // ============================================
 
-export type UserType = 'admin' | 'agent' | 'client' | 'mechanic';
+export type UserType = 'admin' | 'agent' | 'client' | 'mechanic' |'superuser';
 export type UserStatus = 'active' | 'inactive' | 'suspended';
 
 export interface User {
